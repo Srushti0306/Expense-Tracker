@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBooks</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/b2dc663578.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="modal-overlay hide">
+        <div class="modal-wrapper">
+            <div class="close-btn-wrapper">
+                <button class="close-modal-btn">&#10006;</button>
+            </div>
+            
+            <div class="modal-content">
+                <div class="expense__form">
+                    <h1 id="form_title">Add Your Expense</h1>
+                    <div class="input__des">
+                        <label for="des">Description</label>
+                        <input type="text" id="des">
+                    </div>
+                    <div class="input__date">
+                        <label for="Date">Date</label>
+                        <input type="date" name="" id="date">
+                    </div>
+                    <div class="input__amt">
+                        <label for="amt">Amount</label>
+                        <input type="number" name="amt" id="amt" min="0" max="1000000">
+                    </div>
+                    <div class="input__category">
+                        <label for="category">Category: </label>
+                        <select name="" id="category">
+                            <option value="Fuel">Fuel</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Grocery">Grocery</option>
+                            <option value="Supplies">Supplies</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button onclick="addExpense()" id="add_expenseBtn">Add Expense</button>
+                </div>
+
+                
+            </div>
+
+           
+        </div>
+    </div>
+    
+    <div class="main">
+        <div class="sidebar__navigator">
+            <p class="logo">QuickBooks</p>
+
+            <div class="option--dashboard">
+                <p>Dashboard</p>
+            </div>
+
+            <div class="option--expense_list">
+                <p>Expenses List</p>
+            </div>
+
+        </div>
+
+        <div class="options__display">
+            <div class="display__header">
+                <h1>Welcome, User</h1>
+                <img src="assets/images.png" alt="">
+            </div>
+
+            <div class="option__display">
+                <div class="display__expenses">
+                    <div class="expenses__header">
+                        <div class="header">
+                            <div class="expenses__functions">
+                                <button id="add_expense">Add Expense</button>
+                                <label for="sort__expense">Sort By: </label>
+                                <select name="" id="sort-options">
+                                    <option value="fcfs">First Come</option>
+                                    <option value="date-desc">Date (Descending)</option>
+                                    <option value="date-aesc">Date (Aescending)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="expense__search">
+                                <input type="text" placeholder="Search by Category" id="search_input">
+                                <button id="search_category">Search</button>
+                            </div>
+                        </div>
+                        <div class="expenses__title">
+                            <p class="title_date">Date</p>
+                            <p class="title_des">Description</p>
+                            <p class="title_category">Category</p>
+                            <p class="title_amount">Amount</p>
+                            <p class="title_actions">Actions</p>
+                        </div>
+                    </div>
+                    <div class="expenses">
+                        <!-- list of expenses -->
+                    </div>
+
+                    <div class="pagination"></div>
+                    
+                </div>
+
+                <div class="display__dashboard">
+                    <div class="dashboard__charts">
+                        <div class="chart--piechart">
+                            <div class="month-selector">
+                                <label for="month-select">Select Month: </label>
+                                <select name="" id="month-select"> </select>
+                            </div>
+                            <canvas id="pieChart"></canvas>
+                            <!-- <p>Current Month Expenses</p> -->
+                        </div>
+                        <div class="chart--linechart">
+                            <canvas id="lineChart"></canvas>
+                            <!-- <p>6 Month Total Expenses</p> -->
+                        </div>
+                    </div>
+
+                    <div class="summary">
+                        <h4 id="last_entries">Last 5 entries</h4>
+                        <h4 id="total_expense">Total Expense: 23541</h4>
+                    </div>
+                    
+
+                    <div class="latest4records">
+                        <!-- <h4>Last 4 Records</h4> -->
+                        <div class="expenses__title">
+                            <p class="title_date">Date</p>
+                            <p class="title_des">Description</p>
+                            <p class="title_category">Category</p>
+                            <p class="title_amount">Amount</p>
+                        </div>
+                        <div class="top4records">
+                            
+                        </div>
+                        <div id="no_expense">
+                            <p>No Expenses Found</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="myScript.js"></script>
+</body>
+</html>

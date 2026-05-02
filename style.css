@@ -1,0 +1,520 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@font-face {
+    font-family: 'Ubuntu-Bold';
+    src: url('assets/fonts/Ubuntu-Bold.ttf');
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto' ;
+}
+
+.main{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+
+/* Sidebar navigator */
+.sidebar__navigator{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 20%;
+    height: 100%;
+    background-color: #1B1B1B;
+    color: white;
+}
+
+#total_expense{
+    margin: 1rem;
+    margin-bottom: 0;
+}
+
+#last_entries{
+    margin: 1rem;
+    margin-bottom: 0;
+}
+
+.logo{
+    padding-top: 1rem;
+    display: flex;
+    height: 3.5rem;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-family: Ubuntu-Bold;
+}
+
+.option--dashboard{
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+}
+
+.option--expense_list{
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+}
+
+
+/* Options Output */
+.display__expenses{
+    display: none;
+}
+
+.options__display{
+    width: 80%;
+    height: 100%;
+}
+
+.display__header{
+    margin: 0 2rem;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 3.5rem;
+}
+
+.display__header h1{
+    font-size: 1.5rem;
+    color: #1B1B1B;
+}
+
+.display__header img{
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+}
+
+.option__display{
+    margin: 1rem 2rem;
+    margin-top: 0.5rem;
+}
+
+/* Expense Display */
+.header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.header button{
+    background-color: #1B1B1B;
+    color: white;
+    border: 1px solid #1B1B1B;
+    border-radius: 0;
+    padding: 0.5rem;
+}
+
+.header input{
+    width: 15rem;
+    height: 1.9rem;
+}
+
+.expenses__title{
+    margin-top: 1rem ;
+    margin-bottom: 0.5rem;
+    display: flex;
+    text-align: center;
+    background-color: #1B1B1B;
+    color: white;
+    padding: 0.5rem;
+}
+
+.title_date,
+.title_category,
+.title_amount{
+    width: 15%;
+}
+
+.title_des{
+    width: 40%;
+}
+
+.title_actions{
+    width: 15%;
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    gap: 1rem;
+}
+
+/* expense table */
+.expenses{
+    height: 64vh;
+    overflow-y: scroll;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: white;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.expenses__expense{
+    display: flex;
+    height: 2.5rem;
+}
+
+.expenses__expense p{
+    text-align: center;
+    height: 1.5rem;
+}
+
+.expense__date,
+.expense__category,
+.expense__amount{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15%;
+    max-width: 15%;
+    text-align: center;
+    p{
+        text-align: center;
+    }
+}
+
+.expense__description{
+    display: flex;
+    align-items: center;
+    width: 40%;
+    p{
+        text-align:left ;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+.expense__description p:hover{
+    text-overflow: initial;
+    overflow: scroll;
+}
+
+.expense__amount p{
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.expense__amount p:hover{
+    text-overflow: initial;
+    overflow: scroll;
+    overflow-y: hidden;
+}
+
+.expense_actions{
+    width: 15%;
+    height: 2.5rem;
+    max-width: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.expense_actions button{
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 0;
+    background-color: white;
+    color: white;
+    border: 1px solid white;
+}
+
+.expense__search input{
+    padding-left: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* DashBoard Css */
+.dashboard__charts{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+}
+
+.chart--piechart{
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.chart--piechart p{
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.chart--linechart{
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.chart--linechart p{
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.top4records{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+}
+
+
+.latest4records h4{
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+    margin-left: 1rem;
+}
+
+.latest4records .expenses__title{
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
+
+.expenses__expense--4{
+    display: flex;
+    height: 1.2rem;
+}
+
+.latest4records .title_des{
+    width: 55%;
+}
+
+.date{
+    width: 15%;
+    max-width: 15%;
+    p{
+        text-align: center;
+    }
+}
+
+.description{
+    width: 55%;
+    max-width: 55%;
+    
+    p{
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+.description p:hover{
+    text-overflow: initial;
+    overflow: scroll;
+}
+
+.category{
+    width: 15%;
+    max-width: 15%;
+    p{
+        text-align: center;
+    }
+}
+
+.amount{
+    width: 15%;
+    max-width: 15%;
+    p{
+        text-align: center;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+.amount p:hover{
+    text-overflow: ellipsis;
+    overflow: scroll;
+    overflow-y: hidden;
+}
+
+
+
+/* Modal Box Css */
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.7);
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.modal-wrapper {
+    width: 30rem;
+    height: 27rem;
+    background: white;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.open-modal-btn-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.close-modal-btn{
+    position: absolute;
+    right: 3%;
+    top: 3%;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 0;
+    background-color: white;
+}
+
+.close-btn-wrapper {
+    display: flex;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    height: 100%;
+}
+
+.hide {
+    display: none;
+}
+
+/* Add Expense Form Css */
+.expense__form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.expense__form h1{
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.expense__form >*{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 75%;
+    gap: 0.2rem;
+}
+
+.expense__form >* label{
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.expense__form >* input{
+    height: 1.5rem;
+    padding: 0 0.5rem;
+}
+
+.expense__form select{
+    height: 1.9rem;
+    padding: 0 0.5rem;
+}
+
+.expense__form button{
+    margin-top: 1rem;
+    width: 20%;
+    align-self: center;
+    justify-self: center;
+    background-color: #1B1B1B;
+    border: 1px solid #1B1B1B;
+    color: white;
+    padding: 0.5rem;
+}
+
+.error{
+    border: 1px solid hsl(354, 84%, 57%);
+}
+
+#no_expense{
+    margin: 1rem;
+    text-align: center;
+}
+
+button{
+    cursor: pointer;
+}
+
+/* Pagination */
+.pagination{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.pagination button{
+    padding: 4px 8px;
+    color: white;
+    background-color: #1B1B1B;
+    border: 1px solid #1B1B1B;
+}
+
+.pagination button:disabled{
+    cursor: not-allowed;
+}
+
+.pagination button:hover{
+    background-color: #3b3b3b;
+}
+
+/* sort dropdown */
+.expenses__functions label{
+    margin-left: 0.5rem;
+    font-size: 1rem;
+}
+
+.expenses__functions select{
+    height: 2rem;
+    font-size: 0.9rem;
+    background-color: white;
+}
+
+/* month selct dropdown */
+.month-selector{
+    margin-top: 0.5rem;
+}
+
+#month-select{
+    padding: 4px;
+}
